@@ -307,12 +307,12 @@ export function indexAllWorktreesSync(worktreeRoots: string[]) {
       // Build tailored drop-in patch
       const patchParts = [
         `// Drop-in @ferrite/detox-ipc remediation for ${filename}`,
-        `// Install 15-min evaluation: npm install github:ferrite-native/detox-ipc-eval`,
+        `// 15-min eval: npm install github:ferrite-native/detox-ipc-eval (or your pre-stamped portal .tgz)`,
         `import { DetoxRuntime } from '@ferrite/detox-ipc';`,
         ``,
-        `const detox = new DetoxRuntime({`,
+        `const detox = DetoxRuntime.init({`,
         `  dbPath: './detox-session-wal.db',`,
-        `  licenseKey: process.env.FERRITE_DETOX_LICENSE_KEY, // Omit during 15-min trial`,
+        `  coalesceMs: 34, // <= 30 Hz frame cap (0.00% idle CPU when parked; zero JS license key)`,
         `});`
       ];
       if (cats.has('ipc') || cats.size === 0) {
@@ -323,29 +323,31 @@ export function indexAllWorktreesSync(worktreeRoots: string[]) {
           `  // Replace raw webContents.send / webview.postMessage inside token loops:`,
           `  dispatchFrameToRenderer(frame);`,
           `});`,
-          `export const pushChunk = (streamId: string, chunk: string) => detox.pushStreamDelta(streamId, chunk, 34);`
+          `let seq = 0;`,
+          `export const pushChunk = (streamId: string, chunk: string) => detox.pushStreamDelta(streamId, ++seq, chunk);`
         );
       }
       if (cats.has('sqlite')) {
         patchParts.push(
           ``,
           `// 2. Off-thread crash-recoverable SQLite WAL queue (0.56 ms p99, zero SQLITE_BUSY freezes)`,
-          `export const persistTurn = (sessionId: string, json: string) => detox.appendLedgerEvent(sessionId, json);`
+          `export const persistTurn = (sessionId: string, json: string) => detox.appendLedgerEvent(sessionId, 'agent.turn', json);`
         );
       }
       if (cats.has('worktree')) {
         patchParts.push(
           ``,
           `// 3. Parallel Rust worker-thread worktree & workspace indexing (0.94 ms main-loop lag p99)`,
-          `export const scanWorktrees = (roots: string[]) => detox.queryWorkspaceGraph(roots);`
+          `export const scanWorktree = (rootPath: string) => detox.queryWorkspaceGraph({ rootPath });`
         );
       }
       if (cats.has('spawn')) {
         patchParts.push(
           ``,
-          `// 4. OS-level subprocess tree confinement (0 orphan grandchild PIDs on cancel)`,
-          `export const spawnAgent = (command: string, args: string[], cwd: string) =>`,
-          `  detox.spawnConfinedTask({ command, args, cwd });`
+          `// 4. OS-level Win32 Job Object / Unix PGID process-tree confinement (0 orphan PIDs on cancel)`,
+          `export const scanIsolated = (rootPath: string, scanId: string) =>`,
+          `  detox.queryWorkspaceGraph({ rootPath, scanId, mode: 'process' });`,
+          `export const cancelIsolated = (scanId: string) => detox.cancelWorkspaceScan(scanId);`
         );
       }
       document.getElementById('generated-patch').textContent = patchParts.join('\n');
