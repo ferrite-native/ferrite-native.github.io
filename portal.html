@@ -18,6 +18,7 @@
       <div class="nav-links">
         <a href="./index.html" data-keep-ref>Overview</a>
         <a href="./audit.html" data-keep-ref>Live Jank Scanner</a>
+        <a href="./guides.html" data-keep-ref>Guides</a>
         <a href="./transplant.html" data-keep-ref>2-Week Transplant</a>
         <a class="portal-pill active" href="./portal.html" data-keep-ref>Customer Portal</a>
       </div>
@@ -29,25 +30,28 @@
 
     <!-- Quick Action Cards for Existing Customers -->
     <section class="bench-grid" style="margin-bottom:32px">
+      <div class="card" style="border-color:rgba(52,211,153,0.45)">
+        <div class="tag-label" style="margin-bottom:6px">INVITE-ONLY LICENSE VAULT</div>
+        <h3 style="font-size:16.5px;margin-bottom:6px">Customer Account Sign-In</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Activated license holders sign in at <code>portal.ferritenative.com</code> to reveal/rotate keys, manage GitHub seats, and stream production <code>.tgz</code> releases. (Zero public signup—provisioned strictly via single-use purchase links.)</p>
+        <a class="btn btn-emerald" style="width:100%;font-size:13px;padding:10px 14px" href="https://portal.ferritenative.com/login">Sign In to Customer Vault &rarr;</a>
+      </div>
+
       <div class="card">
         <div class="tag-label" style="margin-bottom:6px">PRIVATE PRODUCTION REPO</div>
         <h3 style="font-size:16.5px;margin-bottom:6px"><code>ferrite-detox-dist</code> Releases</h3>
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Download air-gapped production tarballs, <code>npx detox-ipc-preflight</code>, Electron ASAR packaging configs, and macOS notarization kits (requires active license).</p>
-        <a class="btn btn-emerald" style="width:100%;font-size:13px;padding:10px 14px" href="https://github.com/ferrite-native/ferrite-detox-dist/releases/latest" target="_blank" rel="noopener">Open Private Dist Releases &nearr;</a>
+        <a class="btn btn-cyan" style="width:100%;font-size:13px;padding:10px 14px" href="https://github.com/ferrite-native/ferrite-detox-dist/releases/latest" target="_blank" rel="noopener">Open Private Dist Releases &nearr;</a>
       </div>
 
       <div class="card">
-        <div class="tag-label" style="margin-bottom:6px">BILLING, VAT RECEIPTS &amp; SEATS</div>
-        <h3 style="font-size:16.5px;margin-bottom:6px">Polar Customer Portal</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Download tax/VAT invoices, manage your $2,400/yr Commercial Annual renewal, or connect your GitHub organization handle to <code>ferrite-detox-dist</code>.</p>
-        <a class="btn btn-cyan" style="width:100%;font-size:13px;padding:10px 14px" href="https://polar.sh/ferrite-native/portal" target="_blank" rel="noopener">Manage Billing &amp; Invoices &nearr;</a>
-      </div>
-
-      <div class="card">
-        <div class="tag-label" style="margin-bottom:6px">LICENSED ENGINEERING SUPPORT</div>
-        <h3 style="font-size:16.5px;margin-bottom:6px">Key Rotation &amp; Integration Desk</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Need a key rotation, organization rename, air-gapped CI setup, or direct integration review for your Electron / VS Code app?</p>
-        <a class="btn btn-violet" style="width:100%;font-size:13px;padding:10px 14px" href="mailto:alec@ferritenative.com?subject=%5BCustomer%20Support%20-%20Licensed%5D%20%40ferrite%2Fdetox-ipc%20Assistance&amp;body=Hi%20Alec%2C%0A%0ACompany%20%2F%20Order%20Email%3A%20%0ARequest%20(GitHub%20repo%20access%2C%20key%20rotation%2C%20or%20integration%20question)%3A%20%0A">Email Priority Support &rarr;</a>
+        <div class="tag-label" style="margin-bottom:6px">BILLING, VAT RECEIPTS &amp; SUPPORT</div>
+        <h3 style="font-size:16.5px;margin-bottom:6px">Invoices &amp; Engineering Desk</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Download tax/VAT receipts via Polar Billing or email priority licensed engineering support at <code>alec@ferritenative.com</code>.</p>
+        <div style="display:flex;gap:8px">
+          <a class="btn btn-ghost" style="flex:1;font-size:12.5px;padding:10px 10px" href="https://polar.sh/ferrite-native/portal" target="_blank" rel="noopener">Polar Invoices &nearr;</a>
+          <a class="btn btn-violet" style="flex:1;font-size:12.5px;padding:10px 10px" href="mailto:alec@ferritenative.com?subject=%5BCustomer%20Support%20-%20Licensed%5D%20%40ferrite%2Fdetox-ipc%20Assistance">Priority Support</a>
+        </div>
       </div>
     </section>
 
