@@ -13,7 +13,7 @@
       <a class="brand-link" href="./index.html">
         <span class="brand-mark">FN</span>
         <span class="brand-text">Ferrite <span>Native</span></span>
-        <span class="brand-sub">/ @ferrite/detox-ipc v0.1.7</span>
+        <span class="brand-sub">/ @ferrite/detox-ipc v0.1.8</span>
       </a>
       <div class="nav-links">
         <a class="active" href="./index.html">Overview</a>
@@ -124,19 +124,19 @@
             <tr style="border-bottom:1px solid var(--border);color:var(--cyan);font-family:var(--mono);font-size:12px">
               <th style="padding:10px">Deliverable</th>
               <th style="padding:10px">Public Evaluation (<code>detox-ipc-eval</code>)</th>
-              <th style="padding:10px">Licensed Production (<code>ferrite-detox-dist</code>)</th>
+              <th style="padding:10px">Licensed Production (<code>portal.ferritenative.com</code>)</th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom:1px solid #182336">
               <td style="padding:10px"><strong>Runtime Duration</strong></td>
               <td style="padding:10px;color:var(--amber)">15 min / 10,000 batches cap</td>
-              <td style="padding:10px;color:var(--emerald)"><strong>Unlimited continuous production</strong> (offline <code>FDX1</code> Ed25519 key)</td>
+              <td style="padding:10px;color:var(--emerald)"><strong>Unlimited continuous production</strong> (precompiled directly into your dedicated binary—zero JS token)</td>
             </tr>
             <tr style="border-bottom:1px solid #182336">
               <td style="padding:10px"><strong>CI Release Preflight CLI</strong></td>
               <td style="padding:10px;color:var(--muted)">&mdash;</td>
-              <td style="padding:10px"><code>npx detox-ipc-preflight</code> (key, expiry &amp; SHA-256 CI release gate)</td>
+              <td style="padding:10px"><code>npx detox-ipc-preflight</code> (zero-token offline binary &amp; validity CI release gate)</td>
             </tr>
             <tr style="border-bottom:1px solid #182336">
               <td style="padding:10px"><strong>Electron ASAR &amp; macOS Notarization Kit</strong></td>
@@ -144,9 +144,9 @@
               <td style="padding:10px"><code>production/electron-packaging/</code> (builder, forge, Vite, <code>entitlements.mac.plist</code>)</td>
             </tr>
             <tr>
-              <td style="padding:10px"><strong>Air-Gapped Tarballs &amp; Customer Portal</strong></td>
+              <td style="padding:10px"><strong>Dedicated Client Vault &amp; Tarballs</strong></td>
               <td style="padding:10px;color:var(--muted)">&mdash;</td>
-              <td style="padding:10px"><code>ferrite-detox-ipc-0.1.7.tgz</code> + <a href="./portal.html" style="color:var(--cyan)">Customer Portal &amp; SHA-256 Verifier</a></td>
+              <td style="padding:10px">Client-Bound Zero-Token <code>ferrite-detox-ipc-0.1.8.tgz</code> via <a href="./portal.html" style="color:var(--cyan)">Customer Portal</a></td>
             </tr>
           </tbody>
         </table>
@@ -162,7 +162,7 @@
           <li>&#10003; Unlimited end-user desktop / CLI / IDE seats for 1 commercial product</li>
           <li>&#10003; Prebuilt stripped <code>.node</code> binaries (<code>win32-x64</code>, <code>darwin-arm64</code>, <code>linux-x64</code>)</li>
           <li>&#10003; Zero <code>electron-rebuild</code> — ABI-stable N-API across Electron 28–45+ &amp; Node 18–24+</li>
-          <li>&#10003; Offline Ed25519 <code>FDX1</code> production key + instant <code>ferrite-detox-dist</code> access</li>
+          <li>&#10003; Dedicated pre-licensed zero-token <code>.tgz</code> via <code>portal.ferritenative.com</code> (0 keys in JS / ASAR)</li>
         </ul>
         <a class="btn btn-emerald" id="buy-annual" href="https://buy.polar.sh/polar_cl_EIikq24FSbR1e7NslfWVysSp3Vumbxqz4Nhhe1ppuCA">License Commercial Annual ($2,400/yr) &rarr;</a>
       </div>
@@ -173,7 +173,7 @@
         <ul class="p-list">
           <li>&#10003; Perpetual commercial license across all <code>v1.x</code> releases — zero renewals</li>
           <li>&#10003; Covers internal &amp; commercial applications within your organization</li>
-          <li>&#10003; Non-expiring perpetual offline production key (<code>0.00%</code> idle CPU)</li>
+          <li>&#10003; Non-expiring perpetual pre-licensed production binaries (<code>0.00%</code> idle CPU, zero JS keys)</li>
           <li>&#10003; Optional Enterprise Business-Continuity Source Escrow addendum</li>
         </ul>
         <a class="btn btn-cyan" id="buy-perp" href="https://buy.polar.sh/polar_cl_hNW53xyNiyL3q3RgZqbJl9tblZgaexprss73J4BcRou">Secure Self-Serve Perpetual ($9,500) &rarr;</a>
@@ -186,7 +186,7 @@
           <li>&#10003; Done-For-You PR integration into your Electron / VS Code main process</li>
           <li>&#10003; Before/after <code>p99</code> latency, Hz &amp; idle-wakeup audit receipt on your repo</li>
           <li>&#10003; Cross-platform 3-OS CI wiring (zero <code>electron-rebuild</code> across Electron 28–45+)</li>
-          <li>&#10003; Includes full <strong>$9,500 Enterprise Perpetual v1 Binary License</strong> &amp; key</li>
+          <li>&#10003; Includes full <strong>$9,500 Enterprise Perpetual v1</strong> dedicated pre-licensed binaries</li>
         </ul>
         <a class="btn btn-violet" id="buy-transplant" href="./transplant.html">Scope Turnkey Transplant ($19,500) &rarr;</a>
       </div>
