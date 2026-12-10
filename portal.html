@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ferrite Native — Customer &amp; Supply-Chain Portal</title>
-  <meta name="description" content="Customer portal for @ferrite/detox-ipc license holders: access private ferrite-detox-dist production releases, manage Polar billing & VAT invoices, copy CI preflight templates, and verify binary SHA-256 checksums." />
+  <title>Ferrite Native — Customer Vault &amp; Production Integration</title>
+  <meta name="description" content="Licensed customer gateway for @ferrite/detox-ipc: sign in to your insulated Customer Vault to download your organization's dedicated zero-token production .tgz bundle, manage Polar billing & VAT invoices, and access priority engineering support." />
   <link rel="stylesheet" href="./site.css" />
 </head>
 <body>
@@ -24,30 +24,22 @@
       </div>
     </nav>
 
-    <div class="pill">LICENSED CUSTOMER &amp; ENTERPRISE SUPPLY-CHAIN HUB</div>
-    <h1>Customer &amp; Binary Attestation Portal</h1>
-    <p class="lead" style="margin-bottom:28px">Access private <code>ferrite-detox-dist</code> production packages, manage subscriptions and tax invoices, copy production CI preflight workflows, and verify downloaded <code>.node</code> / <code>.tgz</code> artifacts locally against official <code>v0.1.7</code> SHA-256 release digests.</p>
+    <div class="pill">INVITE-ONLY CUSTOMER VAULT &bull; ZERO-TOKEN PRODUCTION BUILDS</div>
+    <h1>Licensed Customer Gateway</h1>
+    <p class="lead" style="margin-bottom:28px">Activated license holders download their organization's dedicated, pre-licensed <code>ferrite-detox-ipc-0.1.8.tgz</code> production bundle directly inside their insulated Customer Vault—with zero license key strings ever needed in JavaScript, <code>.env</code>, or Electron <code>app.asar</code>.</p>
 
-    <!-- Quick Action Cards for Existing Customers -->
-    <section class="bench-grid" style="margin-bottom:32px">
+    <section class="bench-grid" style="margin-bottom:34px">
       <div class="card" style="border-color:rgba(52,211,153,0.45)">
-        <div class="tag-label" style="margin-bottom:6px">INVITE-ONLY LICENSE VAULT</div>
+        <div class="tag-label" style="margin-bottom:6px">DEDICATED CLIENT VAULT</div>
         <h3 style="font-size:16.5px;margin-bottom:6px">Customer Account Sign-In</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Activated license holders sign in at <code>portal.ferritenative.com</code> to reveal/rotate keys, manage GitHub seats, and stream production <code>.tgz</code> releases. (Zero public signup—provisioned strictly via single-use purchase links.)</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Sign in at <code>portal.ferritenative.com</code> to download your organization's pre-licensed 3-OS production <code>.tgz</code> bundle (<code>win32-x64</code>, <code>darwin-arm64</code>, <code>linux-x64</code>). Accounts are provisioned strictly via single-use purchase links.</p>
         <a class="btn btn-emerald" style="width:100%;font-size:13px;padding:10px 14px" href="https://portal.ferritenative.com/login">Sign In to Customer Vault &rarr;</a>
       </div>
 
       <div class="card">
-        <div class="tag-label" style="margin-bottom:6px">PRIVATE PRODUCTION REPO</div>
-        <h3 style="font-size:16.5px;margin-bottom:6px"><code>ferrite-detox-dist</code> Releases</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Download air-gapped production tarballs, <code>npx detox-ipc-preflight</code>, Electron ASAR packaging configs, and macOS notarization kits (requires active license).</p>
-        <a class="btn btn-cyan" style="width:100%;font-size:13px;padding:10px 14px" href="https://github.com/ferrite-native/ferrite-detox-dist/releases/latest" target="_blank" rel="noopener">Open Private Dist Releases &nearr;</a>
-      </div>
-
-      <div class="card">
         <div class="tag-label" style="margin-bottom:6px">BILLING, VAT RECEIPTS &amp; SUPPORT</div>
-        <h3 style="font-size:16.5px;margin-bottom:6px">Invoices &amp; Engineering Desk</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Download tax/VAT receipts via Polar Billing or email priority licensed engineering support at <code>alec@ferritenative.com</code>.</p>
+        <h3 style="font-size:16.5px;margin-bottom:6px">Invoices &amp; Priority Engineering Desk</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Download corporate tax/VAT receipts and manage annual renewals via Polar Billing, or email licensed engineering support directly at <code>alec@ferritenative.com</code>.</p>
         <div style="display:flex;gap:8px">
           <a class="btn btn-ghost" style="flex:1;font-size:12.5px;padding:10px 10px" href="https://polar.sh/ferrite-native/portal" target="_blank" rel="noopener">Polar Invoices &nearr;</a>
           <a class="btn btn-violet" style="flex:1;font-size:12.5px;padding:10px 10px" href="mailto:alec@ferritenative.com?subject=%5BCustomer%20Support%20-%20Licensed%5D%20%40ferrite%2Fdetox-ipc%20Assistance">Priority Support</a>
@@ -55,86 +47,27 @@
       </div>
     </section>
 
-    <!-- Tool 1: Production CI Preflight & Secret Wiring Reference (No internal key bytes or schema exposed publicly) -->
     <section class="panel-grad" style="margin-bottom:34px">
-      <div class="tag-label" style="margin-bottom:4px">PRODUCTION DEPLOYMENT &bull; ZERO RUNTIME EGRESS</div>
-      <h2>Production License Activation &amp; CI Preflight Gate</h2>
+      <div class="tag-label" style="margin-bottom:4px">ZERO-TOKEN PRODUCTION DEPLOYMENT &bull; ZERO RUNTIME EGRESS</div>
+      <h2>Dedicated Production Bundle &amp; Offline CI Preflight</h2>
       <p style="font-size:13.8px;color:var(--muted);margin-bottom:14px">
-        To protect production keys from accidental browser or third-party exposure, offline cryptographic license verification runs strictly inside the private <code>ferrite-detox-dist</code> CLI (<code>npx detox-ipc-preflight</code>) and native runtime—never paste live production secrets into web forms.
+        Your dedicated <code>.tgz</code> downloaded from <code>portal.ferritenative.com</code> has your organization's license precompiled directly into the native binaries—eliminating plaintext token management and preventing accidental secret exposure inside client-distributed desktop packages:
       </p>
 
       <div class="code-window">
         <div class="code-header">
-          <span>.github/workflows/desktop-release.yml (Licensed Production Gate)</span>
-          <button type="button" class="copy-btn" id="btn-copy-ci" style="padding:4px 10px;font-size:11.5px">Copy CI Workflow</button>
+          <span>.github/workflows/desktop-release.yml (Zero-Token Production Gate)</span>
+          <button type="button" class="copy-btn" id="btn-copy-ci" style="padding:4px 10px;font-size:11.5px">Copy Workflow</button>
         </div>
-        <pre class="code-body" id="ci-config-output"># 1. Add your production license key to GitHub Actions Repository Secrets as FERRITE_DETOX_LICENSE_KEY
-# 2. Install from your licensed private ferrite-detox-dist release tarball and run offline preflight:
+        <pre class="code-body" id="ci-config-output"># 1. Install your organization's dedicated .tgz downloaded from https://portal.ferritenative.com
+npm install ./vendor/ferrite-detox-ipc-0.1.8.tgz
 
-- name: Verify @ferrite/detox-ipc Production Readiness (100% Offline)
-  env:
-    FERRITE_DETOX_LICENSE_KEY: ${{ secrets.FERRITE_DETOX_LICENSE_KEY }}
-  run: npx detox-ipc-preflight
+# 2. Verify all 3 OS binaries &amp; offline production unlock in CI (zero env secrets required):
+npx detox-ipc-preflight
 
-# 3. Runtime Initialization (Electron Main Process / VS Code ExtensionHost)
+# 3. Runtime Initialization (Electron Main Process / VS Code ExtensionHost — zero key in JS or app.asar):
 # import { DetoxRuntime } from '@ferrite/detox-ipc';
-# const detox = new DetoxRuntime({
-#   dbPath: appDataDbPath,
-#   licenseKey: process.env.FERRITE_DETOX_LICENSE_KEY,
-# });</pre>
-      </div>
-    </section>
-
-    <!-- Tool 2: Local Binary SHA-256 Supply-Chain Verifier -->
-    <section class="panel-grad" style="margin-bottom:34px">
-      <div class="tag-label" style="margin-bottom:4px">SOC2 / ENTERPRISE SUPPLY-CHAIN ATTESTATION</div>
-      <h2>Local <code>.node</code> &amp; <code>.tgz</code> Binary <code>SHA-256</code> Integrity Verifier</h2>
-      <p style="font-size:13.8px;color:var(--muted);margin-bottom:16px">
-        Drag and drop any downloaded <code>detox-ipc.*.node</code> addon or <code>ferrite-detox-ipc-0.1.7.tgz</code> release tarball below to compute its <code>SHA-256</code> digest locally in your browser and confirm an unmodified, authentic Ferrite Native build:
-      </p>
-
-      <label id="bin-drop-zone" style="display:block;border:1.5px dashed var(--border-bright);border-radius:11px;padding:26px 20px;text-align:center;background:#060a11;cursor:pointer;margin-bottom:16px">
-        <div style="font-family:var(--mono);font-size:14px;color:var(--emerald);font-weight:700;margin-bottom:4px">
-          Drop detox-ipc.*.node or ferrite-detox-ipc-0.1.7.tgz Here (or Click to Browse)
-        </div>
-        <div style="font-size:12.5px;color:var(--muted)">Hashed locally via browser <code>crypto.subtle.digest('SHA-256')</code> &bull; Zero file upload</div>
-        <input type="file" id="bin-file-input" multiple style="display:none" />
-      </label>
-
-      <div id="hash-results" style="display:none;margin-bottom:18px"></div>
-
-      <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:12.6px;font-family:var(--mono);text-align:left">
-          <thead>
-            <tr style="border-bottom:1px solid var(--border);color:var(--cyan)">
-              <th style="padding:8px">Official v0.1.7 Artifact</th>
-              <th style="padding:8px">Target ABI / Platform</th>
-              <th style="padding:8px">SHA-256 Digest</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom:1px solid #162033">
-              <td style="padding:8px;color:var(--text)">detox-ipc.win32-x64-msvc.node</td>
-              <td style="padding:8px;color:var(--muted)">Windows x64 (PE64, 0 socket imports)</td>
-              <td style="padding:8px;color:#a7f3d0">a07fa2a31f5bc141e4012776824b57388030283acc5f7e5ac49324b9b50205ea</td>
-            </tr>
-            <tr style="border-bottom:1px solid #162033">
-              <td style="padding:8px;color:var(--text)">detox-ipc.darwin-arm64.node</td>
-              <td style="padding:8px;color:var(--muted)">macOS Apple Silicon (Mach-O 64, 0 socket imports)</td>
-              <td style="padding:8px;color:#a7f3d0">92257366bdff580e282e5b4cc36d9dc5491f40203b577d1866c3ab2229cb9f20</td>
-            </tr>
-            <tr style="border-bottom:1px solid #162033">
-              <td style="padding:8px;color:var(--text)">detox-ipc.linux-x64-gnu.node</td>
-              <td style="padding:8px;color:var(--muted)">Linux x64 glibc (ELF64, 0 socket imports)</td>
-              <td style="padding:8px;color:#a7f3d0">75517158dba5b7b3ab3da8764c7cdd1578a0b4c8476feb6057ee5985076881df</td>
-            </tr>
-            <tr>
-              <td style="padding:8px;color:var(--text)">ferrite-detox-ipc-0.1.7.tgz</td>
-              <td style="padding:8px;color:var(--muted)">Air-Gapped 3-OS Commercial Tarball (Dist)</td>
-              <td style="padding:8px;color:#bae6fd">1192e8db916feb3ee41aa1237dce773f2a081c864426e04ccf5658cc0da56581</td>
-            </tr>
-          </tbody>
-        </table>
+# const detox = DetoxRuntime.init({ dbPath: appDataDbPath });</pre>
       </div>
     </section>
 
@@ -144,87 +77,12 @@
   </div>
 
   <script>
-    const OFFICIAL_SHA256 = {
-      'a07fa2a31f5bc141e4012776824b57388030283acc5f7e5ac49324b9b50205ea': {
-        artifact: 'detox-ipc.win32-x64-msvc.node',
-        version: 'v0.1.7',
-        platform: 'Windows x64 (N-API ABI-stable, 0 network imports)'
-      },
-      '92257366bdff580e282e5b4cc36d9dc5491f40203b577d1866c3ab2229cb9f20': {
-        artifact: 'detox-ipc.darwin-arm64.node',
-        version: 'v0.1.7',
-        platform: 'macOS ARM64 / Apple Silicon (N-API ABI-stable, 0 network imports)'
-      },
-      '75517158dba5b7b3ab3da8764c7cdd1578a0b4c8476feb6057ee5985076881df': {
-        artifact: 'detox-ipc.linux-x64-gnu.node',
-        version: 'v0.1.7',
-        platform: 'Linux x64 GNU (N-API ABI-stable, 0 network imports)'
-      },
-      '1192e8db916feb3ee41aa1237dce773f2a081c864426e04ccf5658cc0da56581': {
-        artifact: 'ferrite-detox-ipc-0.1.7.tgz',
-        version: 'v0.1.7',
-        platform: 'Commercial Air-Gapped 3-OS Production Tarball (ferrite-detox-dist)'
-      }
-    };
-
     document.getElementById('btn-copy-ci').onclick = async () => {
       try { await navigator.clipboard.writeText(document.getElementById('ci-config-output').textContent); } catch {}
       const btn = document.getElementById('btn-copy-ci');
       btn.textContent = 'Copied!';
-      setTimeout(() => (btn.textContent = 'Copy CI Workflow'), 1600);
+      setTimeout(() => (btn.textContent = 'Copy Workflow'), 1600);
     };
-
-    async function verifyDroppedBinaries(fileList) {
-      if (!fileList || fileList.length === 0) return;
-      const box = document.getElementById('hash-results');
-      box.style.display = 'block';
-      box.innerHTML = '';
-
-      for (const f of Array.from(fileList)) {
-        const buf = await f.arrayBuffer();
-        const digestBuf = await crypto.subtle.digest('SHA-256', buf);
-        const hashHex = Array.from(new Uint8Array(digestBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-        const match = OFFICIAL_SHA256[hashHex];
-
-        const row = document.createElement('div');
-        if (match) {
-          row.className = 'status-banner ok';
-          row.innerHTML =
-            `<strong>AUTHENTIC RELEASE BINARY VERIFIED (${match.version})</strong><br>` +
-            `<span style="font-family:var(--mono);font-size:12px">File: ${escapeHtml(f.name)} (${(f.size / 1024).toFixed(1)} KiB) &rarr; Matches official <strong>${match.artifact}</strong><br>` +
-            `Platform: ${match.platform}<br>SHA-256: ${hashHex}</span>`;
-        } else {
-          row.className = 'status-banner warn';
-          row.innerHTML =
-            `<strong>UNRECOGNIZED DIGEST (Does not match v0.1.7 official release manifest)</strong><br>` +
-            `<span style="font-family:var(--mono);font-size:12px">File: ${escapeHtml(f.name)} (${(f.size / 1024).toFixed(1)} KiB)<br>Computed SHA-256: ${hashHex}</span>`;
-        }
-        box.appendChild(row);
-      }
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    document.getElementById('bin-file-input').onchange = (e) => verifyDroppedBinaries(e.target.files);
-    const bdz = document.getElementById('bin-drop-zone');
-    bdz.ondragover = (e) => { e.preventDefault(); bdz.style.borderColor = 'var(--emerald)'; };
-    bdz.ondragleave = () => { bdz.style.borderColor = 'var(--border-bright)'; };
-    bdz.ondrop = (e) => {
-      e.preventDefault();
-      bdz.style.borderColor = 'var(--border-bright)';
-      verifyDroppedBinaries(e.dataTransfer.files);
-    };
-
-    const params = new URLSearchParams(window.location.search);
-    const ref = params.get('ref');
-    if (ref) {
-      document.querySelectorAll('[data-keep-ref]').forEach((a) => {
-        const h = a.getAttribute('href');
-        if (h) a.setAttribute('href', h + (h.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(ref));
-      });
-    }
   </script>
 </body>
 </html>
