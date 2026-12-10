@@ -36,7 +36,7 @@
         Calling <code>BrowserWindow.webContents.send()</code> inside every SSE, WebSocket, or local PTY chunk forces synchronous V8 structured-clone serialization on the main process and schedules multi-hundred-Hz IPC wakeups on the renderer's main frame loop. When 4 concurrent multi-code-block agent streams run simultaneously (<code>1,280</code> chunks), raw per-token dispatches consume <strong>81.8 ms</strong> of synchronous serialization CPU and starve React/Monaco layout frames.
       </p>
       <p style="font-size:14.2px;color:var(--text-soft)">
-        <strong>Drop-In Fix:</strong> Offload chunk ingestion to <code>detox.pushStreamDelta(streamId, delta, 34)</code> (<code>28 us</code> push <code>p99</code>). Native Rust worker threads coalesce bursts deterministically to <code>&lt;= 30 Hz</code> frame boundaries (cutting renderer IPC dispatches by <strong>97.5%</strong>) and drop to <strong>0.00% idle CPU</strong> whenever streams finish.
+        <strong>Drop-In Fix:</strong> Offload chunk ingestion to <code>detox.pushStreamDelta(streamId, seq, delta)</code> (<code>28 us</code> push <code>p99</code>). Native Rust worker threads coalesce bursts deterministically to <code>&lt;= 30 Hz</code> frame boundaries (<code>coalesceMs: 34</code>, cutting renderer IPC dispatches by <strong>97.5%</strong>) and drop to <strong>0.00% idle CPU</strong> whenever streams finish.
       </p>
     </article>
 
@@ -47,7 +47,7 @@
         Every installed VS Code extension shares a single Node.js <code>ExtensionHost</code> event loop unless explicitly isolated. Combining uncoalesced <code>await panel.webview.postMessage(...)</code> calls with synchronous <code>fs.readdirSync</code> / <code>git status</code> walks across 25 linked Git worktrees produces <strong>205.5 ms</strong> <code>p99</code> event-loop lag—delaying editor completions, hover tooltips, and keystrokes across the entire IDE.
       </p>
       <p style="font-size:14.2px;color:var(--text-soft)">
-        <strong>Drop-In Fix:</strong> Move workspace and linked-worktree indexing onto parallel Rust threads via <code>await detox.queryWorkspaceGraph(roots)</code> alongside <code>34 ms</code> webview frame batching, reducing 25-worktree main-thread event-loop lag <code>p99</code> from <strong>205.5 ms down to 0.94 ms</strong> with zero <code>electron-rebuild</code> across Node 18–24+.
+        <strong>Drop-In Fix:</strong> Move workspace and linked-worktree indexing onto parallel Rust threads via <code>await detox.queryWorkspaceGraph({ rootPath })</code> alongside <code>34 ms</code> webview frame batching, reducing 25-worktree main-thread event-loop lag <code>p99</code> from <strong>205.5 ms down to 0.94 ms</strong> with zero <code>electron-rebuild</code> across Node 18–24+.
       </p>
     </article>
 
@@ -58,7 +58,7 @@
         Synchronous SQLite bindings look fast on empty microbenchmarks, but under sustained session-state persistence (900 writes + WAL checkpoints while background workers read), synchronous <code>fsync</code> stalls block Node's main thread for <strong>2,380 ms</strong> cumulative wall time and trigger <code>SQLITE_BUSY</code> lock collisions—plus <code>NODE_MODULE_VERSION</code> ABI breakage on every Electron upgrade.
       </p>
       <p style="font-size:14.2px;color:var(--text-soft)">
-        <strong>Drop-In Fix:</strong> <code>await detox.appendLedgerEvent(sessionId, json)</code> executes crash-recoverable SQLite WAL persistence on a dedicated Rust worker thread (<strong>0.56 ms</strong> WAL append <code>p99</code>, <strong>0.71 ms</strong> main event-loop lag <code>p99</code>, bundled SQLite via ABI-stable Node-API).
+        <strong>Drop-In Fix:</strong> <code>await detox.appendLedgerEvent(sessionId, action, json)</code> executes crash-recoverable SQLite WAL persistence on a dedicated Rust worker thread (<strong>0.56 ms</strong> WAL append <code>p99</code>, <strong>0.71 ms</strong> main event-loop lag <code>p99</code>, bundled SQLite via ABI-stable Node-API).
       </p>
     </article>
 
@@ -69,7 +69,7 @@
         When an Electron app spawns a shell, MCP server, language server, or CLI agent that spawns grandchild processes (<code>ripgrep</code>, Python, Node, Git), calling <code>child.kill()</code> on user cancel routinely leaves grandchild PIDs orphaned—leaking gigabytes of RAM and holding Windows file locks.
       </p>
       <p style="font-size:14.2px;color:var(--text-soft)">
-        <strong>Drop-In Fix:</strong> <code>detox.spawnConfinedTask(...)</code> enforces OS-level process-tree confinement across Windows, macOS, and Linux, guaranteeing <strong>0 orphan child PIDs and 0 late post-cancel chunks across 100/100 cancel-race seeds</strong>.
+        <strong>Drop-In Fix:</strong> <code>detox.queryWorkspaceGraph({ rootPath, scanId, mode: 'process' })</code> + <code>detox.cancelWorkspaceScan(scanId)</code> enforces OS-level Win32 Job Object and Unix PGID process-tree confinement across Windows, macOS, and Linux, guaranteeing <strong>0 orphan child PIDs and 0 late post-cancel chunks across 100/100 cancel-race seeds</strong>.
       </p>
     </article>
 
