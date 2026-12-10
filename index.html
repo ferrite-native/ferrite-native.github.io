@@ -116,8 +116,8 @@
     <!-- Trial vs Production Matrix -->
     <section class="panel-grad" style="margin-bottom:40px">
       <div class="tag-label" style="margin-bottom:6px">INSTANT AUTOMATED FULFILLMENT</div>
-      <h2 style="margin-bottom:8px">Public 15-Min Evaluation (<code>detox-ipc-eval</code>) vs. Licensed Production (<code>ferrite-detox-dist</code>)</h2>
-      <p style="color:var(--muted);font-size:14px;margin-bottom:16px">The public evaluation binary enforces a <strong>15-minute (900s) or 10,000-batch</strong> per-process cap (<code>ERR_EVALUATION_LIMIT_REACHED</code>). Self-serve checkout immediately delivers your offline Ed25519 <code>FDX1</code> production key and unlocks private <strong><code>ferrite-native/ferrite-detox-dist</code></strong> release assets:</p>
+      <h2 style="margin-bottom:8px">Public 15-Min Evaluation (<code>detox-ipc-eval</code>) vs. Licensed Production (<code>portal.ferritenative.com</code>)</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px">The public evaluation binary enforces a <strong>15-minute (900s) or 10,000-batch</strong> per-process cap (<code>ERR_EVALUATION_LIMIT_REACHED</code>). Self-serve checkout immediately activates your private <strong>Customer Vault (<code>portal.ferritenative.com</code>)</strong> with your dedicated, pre-licensed zero-token production tarball:</p>
       <div style="overflow-x:auto">
         <table style="width:100%;border-collapse:collapse;font-size:13.5px;text-align:left">
           <thead>
@@ -223,20 +223,21 @@
         file: 'electron-main-stream.ts',
         code: `import { DetoxRuntime } from '@ferrite/detox-ipc';
 
-const detox = new DetoxRuntime({
+const detox = DetoxRuntime.init({
   dbPath: app.getPath('userData') + '/agent-ledger.db',
-  licenseKey: process.env.FERRITE_DETOX_LICENSE_KEY, // Omit for 15-min free eval
+  coalesceMs: 34, // <= 30 Hz frame cap (0.00% idle CPU when parked; zero JS license key)
 });
 
-// Coalesce 1,000+ tok/s LLM/PTY chunks off-thread into <= 30 Hz frames (0.00% idle CPU when parked)
+// Coalesce 1,000+ tok/s LLM/PTY chunks off-thread into <= 30 Hz frames
 detox.onCoalescedBatch((batch) => {
   if (!mainWindow.isDestroyed()) {
     mainWindow.webContents.send('agent:stream-frame', batch);
   }
 });
 
+let seq = 0;
 export function onTokenChunk(streamId: string, chunk: string) {
-  detox.pushStreamDelta(streamId, chunk, /* minGapMs */ 34); // ~28 us p99, non-blocking
+  detox.pushStreamDelta(streamId, ++seq, chunk); // ~28 us p99, non-blocking
 }`
       },
       vscode: {
@@ -245,19 +246,19 @@ export function onTokenChunk(streamId: string, chunk: string) {
 import { DetoxRuntime } from '@ferrite/detox-ipc';
 
 export function activate(ctx: vscode.ExtensionContext) {
-  const detox = new DetoxRuntime({
+  const detox = DetoxRuntime.init({
     dbPath: ctx.globalStorageUri.fsPath + '/workspace-state.db',
-    licenseKey: process.env.FERRITE_DETOX_LICENSE_KEY,
+    coalesceMs: 34,
   });
 
   // Keep shared ExtensionHost loop responsive (<1 ms lag p99) during webview + worktree bursts
   detox.onCoalescedBatch((frame) => webviewPanel?.webview.postMessage(frame));
 
   ctx.subscriptions.push(
-    vscode.commands.registerCommand('agent.scanWorktrees', async (roots: string[]) => {
-      return await detox.queryWorkspaceGraph(roots); // Parallel Rust worker threads off libuv
+    vscode.commands.registerCommand('agent.scanWorktree', async (rootPath: string) => {
+      return await detox.queryWorkspaceGraph({ rootPath }); // Parallel Rust worker threads off libuv
     }),
-    { dispose: () => detox.close() }
+    { dispose: () => detox.shutdown() }
   );
 }`
       },
@@ -265,34 +266,35 @@ export function activate(ctx: vscode.ExtensionContext) {
         file: 'off-thread-sqlite-wal.ts',
         code: `import { DetoxRuntime } from '@ferrite/detox-ipc';
 
-const detox = new DetoxRuntime({
+const detox = DetoxRuntime.init({
   dbPath: './sessions-wal.sqlite3',
-  licenseKey: process.env.FERRITE_DETOX_LICENSE_KEY,
 });
 
-// Zero SQLITE_BUSY main-thread freezes: off-thread Rust WAL queue & integrity ledger
+// Zero SQLITE_BUSY main-thread freezes: off-thread Rust WAL queue & SHA-256 integrity ledger
 export async function recordAgentTurn(sessionId: string, payloadJson: string) {
-  const receipt = await detox.appendLedgerEvent(sessionId, payloadJson);
+  const entry = await detox.appendLedgerEvent(sessionId, 'agent.turn', payloadJson);
   // 0.56 ms p99 off-thread WAL append | 0.71 ms main event-loop lag p99
-  return receipt.headSha256;
+  return entry.entryHash;
 }`
       },
       spawn: {
         file: 'confined-agent-process.ts',
         code: `import { DetoxRuntime } from '@ferrite/detox-ipc';
 
-const detox = new DetoxRuntime({ dbPath: ':memory:' });
+const detox = DetoxRuntime.init({ dbPath: ':memory:' });
 
-// OS-level process-tree confinement across Windows, macOS, and Linux
-const handle = detox.spawnConfinedTask({
-  command: 'rg',
-  args: ['--json', 'ipcMain', './src'],
-  cwd: process.cwd(),
-});
+// OS-level Win32 Job Object / Unix PGID process-tree confinement
+export async function scanIsolatedProcess(rootPath: string, scanId: string) {
+  return await detox.queryWorkspaceGraph({
+    rootPath,
+    scanId,
+    mode: 'process',
+  });
+}
 
-// Deterministic cancellation: 0 orphan grandchild PIDs & 0 late chunks across 100/100 race seeds
-export function cancelActiveSearch() {
-  detox.cancelTask(handle.taskId);
+// Deterministic cancellation: 0 orphan child PIDs & 0 late chunks across 100/100 race seeds
+export function cancelActiveScan(scanId: string) {
+  detox.cancelWorkspaceScan(scanId);
 }`
       }
     };
