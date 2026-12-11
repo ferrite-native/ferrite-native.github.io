@@ -1,4 +1,4 @@
-# Ferrite Native — @ferrite/detox-ipc (v0.1.8)
+# Ferrite Native — @ferrite/detox-ipc (v0.1.9)
 
 > Prebuilt, zero-network native Rust N-API runtime that eliminates Electron UI freezes, VS Code ExtensionHost stalls, synchronous SQLite main-thread blocking, and orphan child-process trees across Windows x64, macOS ARM64, and Linux x64—with zero `electron-rebuild` across Node 18–24+ and Electron 28–45+.
 
