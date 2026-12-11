@@ -26,13 +26,13 @@
 
     <div class="pill">INVITE-ONLY CUSTOMER VAULT &bull; ZERO-TOKEN PRODUCTION BUILDS</div>
     <h1>Licensed Customer Gateway</h1>
-    <p class="lead" style="margin-bottom:28px">Activated license holders download their organization's dedicated, pre-licensed <code>ferrite-detox-ipc-0.1.9.tgz</code> production bundle directly inside their insulated Customer Vault—with zero license key strings ever needed in JavaScript, <code>.env</code>, or Electron <code>app.asar</code>, and zero end-user runtime timebombs.</p>
+    <p class="lead" style="margin-bottom:28px">Activated license holders download their organization's dedicated, pre-licensed <code>ferrite-detox-ipc-0.1.10.tgz</code> production bundle directly inside their insulated Customer Vault—with zero license key strings ever needed in JavaScript, <code>.env</code>, or Electron <code>app.asar</code>, and zero end-user runtime timebombs.</p>
 
     <section class="bench-grid" style="margin-bottom:34px">
       <div class="card" style="border-color:rgba(52,211,153,0.45)">
         <div class="tag-label" style="margin-bottom:6px">DEDICATED CLIENT VAULT</div>
         <h3 style="font-size:16.5px;margin-bottom:6px">Customer Account Sign-In</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Sign in at <code>portal.ferritenative.com</code> to download your organization's pre-licensed 3-OS production <code>.tgz</code> bundle (<code>win32-x64</code>, <code>darwin-arm64</code>, <code>linux-x64</code>). Accounts are provisioned strictly via single-use purchase links.</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Sign in at <code>portal.ferritenative.com</code> to download your organization's pre-licensed 5-arch production <code>.tgz</code> bundle (<code>win32-x64</code>, <code>darwin-arm64</code>, <code>darwin-x64</code>, <code>linux-x64</code>, <code>linux-arm64</code>). Accounts are provisioned strictly via single-use purchase links.</p>
         <a class="btn btn-emerald" style="width:100%;font-size:13px;padding:10px 14px" href="https://portal.ferritenative.com/login">Sign In to Customer Vault &rarr;</a>
       </div>
 
@@ -60,9 +60,9 @@
           <button type="button" class="copy-btn" id="btn-copy-ci" style="padding:4px 10px;font-size:11.5px">Copy Workflow</button>
         </div>
         <pre class="code-body" id="ci-config-output"># 1. Install your organization's dedicated .tgz downloaded from https://portal.ferritenative.com
-npm install ./vendor/ferrite-detox-ipc-0.1.9.tgz
+npm install ./vendor/ferrite-detox-ipc-0.1.10.tgz
 
-# 2. Verify all 3 OS binaries &amp; offline production unlock in CI (zero env secrets required):
+# 2. Verify all 5 platform binaries &amp; offline production unlock in CI (zero env secrets required):
 npx detox-ipc-preflight
 
 # 3. Runtime Initialization (Electron Main Process / VS Code ExtensionHost — zero key in JS or app.asar):
