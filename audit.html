@@ -324,7 +324,7 @@ export function indexAllWorktreesSync(worktreeRoots: string[]) {
           `  dispatchFrameToRenderer(frame);`,
           `});`,
           `let seq = 0;`,
-          `export const pushChunk = (streamId: string, chunk: string) => detox.pushStreamDelta(streamId, ++seq, chunk);`
+          `export const pushChunk = (streamId: string, chunk: string) => detox.pushStreamDelta(streamId, seq++, chunk);`
         );
       }
       if (cats.has('sqlite')) {
